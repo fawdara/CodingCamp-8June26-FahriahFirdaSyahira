@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">💰 BudgetViz</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Balance Card -->
+    <section class="balance-card" aria-label="Total balance">
+      <p class="balance-label">Total Balance</p>
+      <h2 class="balance-amount" id="totalBalance">Rp 0</h2>
+      <div class="balance-stats">
+        <div class="stat">
+          <span class="stat-icon income-icon">↑</span>
+          <div>
+            <p class="stat-label">Total Entries</p>
+            <p class="stat-value" id="totalEntries">0 items</p>
+          </div>
+        </div>
+        <div class="stat">
+          <span class="stat-icon expense-icon">↓</span>
+          <div>
+            <p class="stat-label">Largest Expense</p>
+            <p class="stat-value" id="largestExpense">Rp 0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main grid -->
+    <div class="grid">
+
+      <!-- Left column -->
+      <div class="left-col">
+
+        <!-- Input Form -->
+        <section class="card" aria-label="Add transaction form">
+          <h2 class="card-title">Add Transaction</h2>
+          <form id="transactionForm" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="itemName">Item Name <span class="required">*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                id="itemName"
+                placeholder="e.g. Lunch, Grab, Netflix"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="amount">Amount (Rp) <span class="required">*</span></label>
+              <input
+                class="form-input"
+                type="number"
+                id="amount"
+                placeholder="e.g. 25000"
+                min="1"
+              />
+              <span class="error-msg" id="amountError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="category">Category <span class="required">*</span></label>
+              <select class="form-input form-select" id="category">
+                <option value="">-- Select Category --</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Fun">🎮 Fun</option>
+              </select>
+              <span class="error-msg" id="categoryError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Transaction</button>
+          </form>
+        </section>
+
+        <!-- Pie Chart -->
+        <section class="card" aria-label="Spending distribution chart">
+          <h2 class="card-title">Spending by Category</h2>
+          <div class="chart-wrapper">
+            <canvas id="spendingChart" aria-label="Pie chart showing spending by category" role="img"></canvas>
+            <p class="chart-empty" id="chartEmpty">No data yet. Add a transaction to see the chart.</p>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </section>
+
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+
+        <!-- Transaction List -->
+        <section class="card transactions-card" aria-label="Transaction list">
+          <div class="transactions-header">
+            <h2 class="card-title">Transactions</h2>
+            <div class="sort-controls">
+              <label class="form-label" for="sortSelect" style="margin:0">Sort:</label>
+              <select class="form-input form-select sort-select" id="sortSelect">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="transactions-list" id="transactionsList" role="list">
+            <div class="empty-state" id="emptyState">
+              <span class="empty-icon">📋</span>
+              <p>No transactions yet.<br/>Add one above to get started!</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
